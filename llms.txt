@@ -1,0 +1,20 @@
+---
+layout: null
+sitemap: false
+---
+# VED · EPYL
+
+> Iglesia Bautista VED (Vida en Dios) y ministerio EPYL (Equipando Pastores y Líderes): una iglesia joven en Cusco, Perú, y la capacitación bíblica de pastores y líderes quechuas y aymaras en Cusco, Apurímac y Puno. Dirigido por Cristobal Churata y su familia. Sitio en español, inglés, alemán y francés.
+
+## Páginas principales
+- [Inicio]({{ site.url }}/): quiénes somos y qué hacemos.
+- [Historia]({{ site.url }}/story/): el testimonio de Cristobal Churata y su llamado.
+- [Iglesia VED]({{ site.url }}/church/): la iglesia en Cusco, sus comienzos y cómo visitarla.
+- [EPYL]({{ site.url }}/epyl/): el programa de capacitación de pastores y líderes.
+- [Agenda]({{ site.url }}/agenda/): capacitaciones, escuelas bíblicas de vacaciones y viajes del año.
+- [Novedades]({{ site.url }}/updates/): informes del campo.
+- [Archivo desde 2011]({{ site.url }}/archivo/): cartas y reflexiones desde 2010.
+- [Apoyar y venir a servir]({{ site.url }}/give/): cómo ofrendar, orar o viajar a servir.
+
+## Contacto
+iglesiabautistaved@gmail.com · YouTube @ministerioepyl · Instagram @{{ site.instagram }}

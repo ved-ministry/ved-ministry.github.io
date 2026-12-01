@@ -680,3 +680,9 @@ body:has(.notice:not([hidden])) .pill { display: none; }
 .next-up .label { color: var(--gold); margin: 0; }
 .next-up a:not(.btn) { color: var(--paper); text-decoration: underline; text-decoration-color: rgba(248,245,240,.4); text-underline-offset: 4px; font-size: 16px; line-height: 1.5; flex: 1 1 280px; }
 .next-up__btn { margin-left: auto; }
+
+.related { margin-top: var(--m-xl); padding-top: var(--m-m); border-top: 1px solid var(--line); }
+.related h2 { margin: 0 0 12px; font: 400 clamp(22px, 2.6vw, 28px)/1.2 var(--font-display); }
+.related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.related a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; font-size: 17px; line-height: 1.5; }
+.related a:hover { color: var(--accent); text-decoration-color: currentColor; }

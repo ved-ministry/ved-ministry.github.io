@@ -7,6 +7,7 @@
 
 const I18N = {
   en: {
+    "post.related": "More like this",
     "agenda.congress": "Congress",
     "agenda.page_title": "EPYL calendar",
     "agenda.year_title": "The year at a glance",
@@ -288,6 +289,7 @@ const I18N = {
   },
 
   de: {
+    "post.related": "Mehr dazu",
     "agenda.congress": "Kongress",
     "agenda.page_title": "EPYL-Kalender",
     "agenda.year_title": "Das Jahr im Überblick",
@@ -569,6 +571,7 @@ const I18N = {
   },
 
   fr: {
+    "post.related": "Dans le même esprit",
     "agenda.congress": "Congrès",
     "agenda.page_title": "Calendrier EPYL",
     "agenda.year_title": "L’année en un coup d’œil",
@@ -849,6 +852,7 @@ const I18N = {
     "home.all": "Voir toutes les nouvelles",
   },
   es: {
+    "post.related": "Más como esto",
     "agenda.congress": "Congreso",
     "agenda.page_title": "Agenda EPYL",
     "agenda.year_title": "El año de un vistazo",

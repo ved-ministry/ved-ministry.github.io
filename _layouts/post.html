@@ -42,4 +42,8 @@ layout: default
     {% if page.previous %}<a href="{{ page.previous.url }}"><span class="date" data-i18n="post.prev">Earlier</span>{% include tx.html o=page.previous f="title" %}</a>{% else %}<span></span>{% endif %}
     {% if page.next %}<a href="{{ page.next.url }}" style="text-align:right"><span class="date" data-i18n="post.next">Next</span>{% include tx.html o=page.next f="title" %}</a>{% endif %}
   </nav>
+  {% assign rel = site.posts | where: "kind", page.kind | where_exp: "p", "p.url != page.url" %}{% if rel.size > 0 %}
+  <aside class="related wrap"><h2 data-i18n="post.related">More like this</h2>
+    <ul>{% for r in rel limit: 4 %}<li><a href="{{ r.url }}">{% include tx.html o=r f="title" %}</a></li>{% endfor %}</ul>
+  </aside>{% endif %}
 </article>

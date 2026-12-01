@@ -2,5 +2,7 @@
 ---
 User-agent: *
 Allow: /
+Disallow: /go/
+Disallow: /baja/
 
 Sitemap: {{ site.url }}/sitemap.xml

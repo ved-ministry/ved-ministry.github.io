@@ -1,0 +1,43 @@
+{%- comment -%} Search and sharing tags. Spanish first (the people searching are in Peru), English second. Replaces jekyll-seo-tag. {%- endcomment -%}
+{%- assign t = page.seo_title | default: page.title_es | default: page.title | default: site.title -%}
+{%- if page.url == "/" or t.size > 48 -%}{%- assign full = t -%}{%- else -%}{%- assign full = t | append: " | VED · EPYL" -%}{%- endif -%}
+{%- assign desc = page.description | default: page.excerpt_es | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 200 -%}
+{%- assign url = page.url | replace: "index.html", "" | absolute_url -%}
+{%- assign img = page.image | default: site.image | absolute_url -%}
+{%- assign is_post = false -%}{%- if page.layout == "post" -%}{%- assign is_post = true -%}{%- endif -%}
+<title>{{ full | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ url }}">
+<link rel="alternate" type="application/atom+xml" title="VED · EPYL" href="{{ '/feed.xml' | absolute_url }}">
+<meta property="og:site_name" content="VED · EPYL">
+<meta property="og:locale" content="es_PE">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:type" content="{% if is_post %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ t | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ img }}">
+{%- if is_post %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ t | escape }}">
+<meta name="twitter:description" content="{{ desc | escape }}">
+<meta name="twitter:image" content="{{ img }}">
+<meta name="google-site-verification" content="{{ site.webmaster_verifications.google }}">
+{%- capture sameas %}"https://www.youtube.com/@ministerioepyl","https://www.facebook.com/ministerioepyl"{% if site.instagram != "" %},"https://www.instagram.com/{{ site.instagram }}/"{% endif %}{% endcapture %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"{{ site.url }}/#site","url":"{{ site.url }}/","name":"VED · EPYL","inLanguage":["es","en","de","fr"],"publisher":{"@id":"{{ site.url }}/#church"}},
+{"@type":"Church","@id":"{{ site.url }}/#church","name":"Iglesia Bautista VED","alternateName":["Iglesia Bautista Vida en Dios","VED Baptist Church"],"url":"{{ site.url }}/","logo":"{{ site.url }}{{ site.logo }}","email":"iglesiabautistaved@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Cusco","addressRegion":"Cusco","addressCountry":"PE"},"sameAs":[{{ sameas }}],"subOrganization":{"@id":"{{ site.url }}/#epyl"}},
+{"@type":"Organization","@id":"{{ site.url }}/#epyl","name":"EPYL — Equipando Pastores y Líderes","alternateName":"EPYL Ministry","url":"{{ site.url }}/epyl/","logo":"{{ site.url }}/assets/img/logos/logo-epyl.png","email":"iglesiabautistaved@gmail.com","areaServed":["Cusco","Apurímac","Puno","Perú"],"sameAs":[{{ sameas }}]}
+{%- if is_post -%},
+{"@type":"BlogPosting","@id":"{{ url }}#post","mainEntityOfPage":"{{ url }}","headline":{{ t | jsonify }},"description":{{ desc | jsonify }},"image":["{{ img }}"],"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.date | date_to_xmlschema }}","inLanguage":"es","author":{"@type":"Person","name":"Cristobal Churata"},"publisher":{"@id":"{{ site.url }}/#church"}}
+{%- endif -%}
+{%- if page.url != "/" -%},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"{{ site.url }}/"}{% if is_post %},{"@type":"ListItem","position":2,"name":"Novedades","item":"{{ site.url }}/updates/"},{"@type":"ListItem","position":3,"name":{{ t | jsonify }}}{% else %},{"@type":"ListItem","position":2,"name":{{ t | jsonify }}}{% endif %}]}
+{%- endif -%}
+{%- if page.url == "/agenda/" -%}{% for a in site.data.agenda %},
+{"@type":"Event","name":{% if a.course_es %}{{ a.course_es | jsonify }}{% else %}{% case a.kind %}{% when "vbs" %}"Escuela Bíblica de Vacaciones"{% when "trip" %}"Visita a iglesias"{% when "congress" %}"Congreso"{% else %}"Capacitación EPYL"{% endcase %}{% endif %},"startDate":"{{ a.start | date: '%Y-%m-%d' }}","endDate":"{{ a.end | date: '%Y-%m-%d' }}","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":{{ a.place_es | default: a.place | jsonify }},"address":{"@type":"PostalAddress","addressCountry":"{% if a.place contains 'Bolivia' %}BO{% else %}PE{% endif %}"}},"organizer":{"@id":"{{ site.url }}/#epyl"}{% if a.teacher %},"performer":{"@type":"Person","name":{{ a.teacher | jsonify }}}{% endif %}}{% endfor %}
+{%- endif -%}
+]}
+</script>
