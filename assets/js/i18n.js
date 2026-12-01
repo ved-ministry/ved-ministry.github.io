@@ -7,6 +7,12 @@
 
 const I18N = {
   en: {
+    "visit.title": "Visit us",
+    "visit.where": "Where",
+    "visit.place": "San Jerónimo, Cusco",
+    "visit.landmark": "Near the Rama Magisterial",
+    "visit.when": "When",
+    "visit.write": "Questions",
     "post.related": "More like this",
     "agenda.congress": "Congress",
     "agenda.page_title": "EPYL calendar",
@@ -289,6 +295,12 @@ const I18N = {
   },
 
   de: {
+    "visit.title": "Besuchen Sie uns",
+    "visit.where": "Wo",
+    "visit.place": "San Jerónimo, Cusco",
+    "visit.landmark": "In der Nähe der Rama Magisterial",
+    "visit.when": "Wann",
+    "visit.write": "Fragen",
     "post.related": "Mehr dazu",
     "agenda.congress": "Kongress",
     "agenda.page_title": "EPYL-Kalender",
@@ -571,6 +583,12 @@ const I18N = {
   },
 
   fr: {
+    "visit.title": "Rendez-nous visite",
+    "visit.where": "Où",
+    "visit.place": "San Jerónimo, Cusco",
+    "visit.landmark": "Près de la Rama Magisterial",
+    "visit.when": "Quand",
+    "visit.write": "Questions",
     "post.related": "Dans le même esprit",
     "agenda.congress": "Congrès",
     "agenda.page_title": "Calendrier EPYL",
@@ -852,6 +870,12 @@ const I18N = {
     "home.all": "Voir toutes les nouvelles",
   },
   es: {
+    "visit.title": "Visítanos",
+    "visit.where": "Dónde",
+    "visit.place": "San Jerónimo, Cusco",
+    "visit.landmark": "Cerca de la Rama Magisterial",
+    "visit.when": "Cuándo",
+    "visit.write": "Preguntas",
     "post.related": "Más como esto",
     "agenda.congress": "Congreso",
     "agenda.page_title": "Agenda EPYL",

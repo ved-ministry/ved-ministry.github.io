@@ -686,3 +686,14 @@ body:has(.notice:not([hidden])) .pill { display: none; }
 .related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .related a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; font-size: 17px; line-height: 1.5; }
 .related a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* visit block: where and when */
+.visit { margin-top: 96px; max-width: 640px; }
+.visit dl { margin: 20px 0 0; display: grid; }
+.visit dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line-dark); }
+.visit dl > div:last-child { border-bottom: 1px solid var(--line-dark); }
+.visit dt { font-size: 14px; color: var(--stone-light); }
+.visit dd { margin: 0; font-size: 18px; line-height: 1.5; }
+.visit__note { font-size: 15px; opacity: .7; }
+.visit a { color: inherit; text-underline-offset: 4px; }
+@media (max-width: 560px) { .visit dl > div { grid-template-columns: 1fr; gap: 4px; } }

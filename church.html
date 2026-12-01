@@ -56,6 +56,15 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
       </div>
     </div>
 
+    <div class="visit reveal" id="visit">
+      <h2 class="h-sub" data-i18n="visit.title">Visit us</h2>
+      <dl>
+        <div><dt data-i18n="visit.where">Where</dt><dd><span data-i18n="visit.place">San Jerónimo, Cusco</span><br><span class="visit__note" data-i18n="visit.landmark">Near the Rama Magisterial</span></dd></div>
+        {% for sv in site.data.church.services %}<div><dt data-i18n="visit.when">When</dt><dd>{%- include tx.html o=sv f="day" -%}, <time>{{ sv.opens }}–{{ sv.closes }}</time><br><span class="visit__note">{% include tx.html o=sv f="name" %}</span></dd></div>{% endfor %}
+        <div><dt data-i18n="visit.write">Questions</dt><dd><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></dd></div>
+      </dl>
+    </div>
+
     <div class="row gap-l reveal" style="margin-top:96px; justify-content:space-between; align-items:flex-end;">
       <div style="max-width:520px;">
         <h3 class="h-sub" data-i18n="church.cta_title">Would you like to come and serve?</h3>
