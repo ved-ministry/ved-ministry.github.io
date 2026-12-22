@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{{ page.to }}">
 <!-- Permanent address used in emails and printed material. If the site ever moves, only `to:` in this file changes. -->
-<script>location.replace({{ page.to | jsonify }} + location.search + location.hash)</script>
+<script>var p=new URLSearchParams(location.search).get("p");location.replace({{ page.to | jsonify }} + (/^[a-z0-9-]+$/.test(p||"") ? p + "/" : location.search) + location.hash)</script>
+<!-- ?p=<entry-id> on /go/updates/ opens that entry: emails link to entries this way so they keep working if the site moves. -->
 <meta http-equiv="refresh" content="0; url={{ page.to }}">
 </head>
 <body><p><a href="{{ page.to }}">{{ page.to }}</a></p></body>
