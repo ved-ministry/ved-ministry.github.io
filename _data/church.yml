@@ -7,8 +7,8 @@ services:
     day_es: domingo
     day_de: Sonntag
     day_fr: dimanche
-    opens: "10:00"
-    closes: "12:00"
+    opens: "16:00"
+    closes: "18:00"
     name: "Main service"
     name_es: "Culto principal"
     name_de: "Hauptgottesdienst"
