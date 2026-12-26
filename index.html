@@ -1,77 +1,136 @@
 ---
-layout: default
-seo_title: "Iglesia Bautista VED en Cusco y ministerio EPYL"
-image: /assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-01.jpg
+layout: null
+seo_title: "Iglesia Bautista VED · Vida en Dios, San Jerónimo, Cusco"
+description: "Una joven iglesia bautista en San Jerónimo, Cusco. Te esperamos este domingo: horario, agenda de la semana, noticias y cómo visitarnos."
+image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 ---
-<header class="hero" style="background-image:url(/assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-01.jpg)">
-  <div class="hero__content wrap">
-    <span class="hero__eyebrow" data-i18n="hero.eyebrow">A missionary family in the Andes</span>
-    <h1 class="hero__title" data-i18n-html="hero.title">Find out what <em>God</em> is doing in Peru.</h1>
-    <p class="hero__sub" data-i18n="hero.sub">For over twenty-five years, Cristobal Churata has given his life and time to the Quechua-speaking towns around Cusco — now planting a church, and raising up the next generation of pastors and leaders.</p>
-    <div class="hero__cta">
-      <a href="/story/" class="btn on-dark" data-i18n="hero.cta_story">Meet the Family</a>
-      <a href="/give/" class="btn solid" data-i18n="hero.cta_support">Support the Work</a>
-    </div>
-  </div>
-</header>
+{%- assign ch = site.data.church -%}{%- assign sv = ch.services[0] -%}
+{%- assign hoy = site.time | date: "%Y-%m-%d" -%}{%- for a in site.data.agenda -%}{%- assign fin = a.end | date: "%Y-%m-%d" -%}{%- if fin >= hoy and a.place contains "VED" -%}{%- assign evento = a -%}{%- break -%}{%- endif -%}{%- endfor -%}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include head-seo.html %}
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/iglesia.css?v={{ site.time | date: "%s" }}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/icon/apple-touch-icon.png">
+<meta name="theme-color" content="#1F3A2E">
+</head>
+<body>
 
-<section>
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="label" data-i18n="home.label">The work</span>
-      <h2 class="h-section" data-i18n="home.title">One family, one church, many pastors.</h2>
-    </div>
-    <div class="doors reveal">
-      <div class="door"><img src="/assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-02.s.jpg" alt="" loading="lazy"><div><h3 data-i18n="nav.story">Our Story</h3><p data-i18n="home.door1">How a young man from Cusco was found by God and called to serve his own people.</p><a class="btn on-dark" href="/story/" data-i18n="home.read">Read</a></div></div>
-      <div class="door"><img src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.s.jpg" alt="" loading="lazy"><div><h3 data-i18n="nav.church">VED Church</h3><p data-i18n="home.door2">A young Baptist church in Cusco, preaching the empty tomb to every soul in the city.</p><a class="btn on-dark" href="/church/" data-i18n="home.read">Read</a></div></div>
-      <div class="door"><img src="/assets/img/posts/2026-11-desaguadero/epyl-training-desaguadero-2026-02.s.jpg" alt="" loading="lazy"><div><h3>EPYL</h3><p data-i18n="home.door3">Training Quechua and Aymara pastors who have little schooling and a deep hunger for the Word.</p><a class="btn on-dark" href="/epyl/" data-i18n="home.read">Read</a></div></div>
-    </div>
-  </div>
-</section>
+<div class="topbar">Domingos en {{ ch.locality }}, {{ ch.region }} · <b>{{ sv.name_es }} {{ sv.opens }}</b></div>
 
-<div class="next-up" id="nextUp" hidden><div class="wrap">
-  <span class="label" data-i18n="agenda.next">Next</span>
-  {% for a in site.data.agenda %}<a href="/agenda/" data-end="{{ a.end | date: '%Y-%m-%d' }}" hidden><b>{% if a.course %}{% include tx.html o=a f="course" %}{% else %}<span data-i18n="agenda.{{ a.kind }}">{% case a.kind %}{% when "vbs" %}Vacation Bible School{% when "trip" %}Visits to churches{% when "congress" %}Congress{% else %}EPYL training{% endcase %}</span>{% endif %}</b> · {% include tx.html o=a f="place" %} · <time class="agenda__date" data-start="{{ a.start | date: '%Y-%m-%d' }}" data-end="{{ a.end | date: '%Y-%m-%d' }}">{{ a.start | date: '%-d' }}–{{ a.end | date: '%-d %b %Y' }}</time></a>{% endfor %}
-  <a class="btn on-dark next-up__btn" href="/agenda/" data-i18n="agenda.see_activities">See this year’s activities</a>
-</div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logos/logo-ved-verde.png" alt=""><span>Iglesia Bautista VED<small>Vida en Dios · Cusco</small></span></a>
+  <nav aria-label="Secciones"><a href="#domingo">Visítanos</a><a href="#semana">Agenda</a><a href="/church/">Nosotros</a><a href="/updates/">Noticias</a><a href="/give/">Ofrendar</a></nav>
+  <a class="btn btn--accent" href="#domingo">Planea tu visita</a>
+</div></header>
 
-<section class="noise" style="background:var(--paper-2);">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="label" data-i18n="blog.eyebrow">Field Notes</span>
-      <h2 class="h-section" data-i18n="home.latest">Latest from the field</h2>
-    </div>
-    <div class="cards">{% for post in site.posts limit: 3 %}{% include post-card.html %}{% endfor %}</div>
-    <p style="margin-top:var(--m-l)"><a class="btn" href="/updates/" data-i18n="home.all">See all updates</a></p>
-  </div>
-</section>
+<section class="hero" style="padding:0"><div class="wrap">
+  <span class="eyebrow">Iglesia Bautista VED · Vida en Dios</span>
+  <h1>Venid, <em>VED</em><br>el lugar.</h1>
+  <p>Una joven iglesia bautista en Cusco que predica la tumba vacía a cada alma de la ciudad. Te esperamos este domingo.</p>
+  <div class="row"><a class="btn btn--accent" href="#domingo">Planea tu visita</a><a class="btn btn--light" href="/church/#visit">Cómo llegar</a></div>
+</div></section>
 
-<section>
-  <div class="wrap journey">
-    <div class="sec-head">
-      <span class="label" data-i18n="map.eyebrow">Since 2011</span>
-      <h2 class="h-section" data-i18n="map.title">Fifteen years on the road</h2>
-      <p class="body-text" data-i18n="map.intro">It all starts in Cusco. Each line is a place the ministry reached; choose one to read the letter where it first appears.</p>
+<div class="wrap sunday" id="domingo">
+  <div class="sunday__card">
+    <div>
+      <span class="label">Este domingo</span>
+      <div class="sunday__date" id="nextSunday">Domingo</div>
+      <p style="color:var(--stone);margin:.6em 0 0">{{ ch.locality }}, cerca de la {{ ch.landmark }}. Ven como estés: abrimos la Biblia, cantamos y oramos juntos.</p>
+      <div class="row"><a class="chip" href="/domingo.ics">＋ Añadir a mi calendario</a><a class="chip" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode }}">Compartir por WhatsApp</a></div>
     </div>
-    {% include impact-map.html %}
-    {% assign arch = site.posts | where: "kind", "Archive" %}
-    {% assign k = site.time | date: "%j" | modulo: arch.size %}
-    {% assign post = arch[k] %}
-    <div class="from-archive">
-      <span class="label" data-i18n="arch.today">From the archive</span>
-      <h3><a href="{{ post.url }}">{% include tx.html o=post f="title" %}</a></h3>
-      <span class="date"><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%b %-d, %Y" }}</time> · {{ post.place }}</span>
-      <a class="btn" href="/archivo/" data-i18n="arch.btn">Explore the archive since 2011</a>
-    </div>
+    <ul class="times">
+      {%- for s in ch.services %}
+      <li><b>{{ s.opens }}</b><span>{{ s.name_es }}, {{ s.day_es }} de {{ s.opens }} a {{ s.closes }}</span></li>
+      {%- endfor %}
+    </ul>
   </div>
-</section>
+</div>
 
-<section class="dark noise">
-  <div class="wrap">
-    <div class="quote-card reveal" style="margin:0">
-      <p data-i18n="story.quote">"I do not account my life of any value to myself, if only I may finish my course and the ministry I received from the Lord Jesus — to testify to the gospel of the grace of God."</p>
-      <cite data-i18n="story.quote_cite">Acts 20:24 · Cristobal's life verse</cite>
-    </div>
-    <div class="row gap-s" style="margin-top:var(--m-l)"><a class="btn on-dark" href="/give/" data-i18n="hero.cta_support">Support the Work</a><a class="btn on-dark" href="/give/#servir" data-i18n="church.cta_btn1">Plan a Visit</a><a class="btn on-dark" href="https://youtube.com/@ministerioepyl" target="_blank" rel="noopener" data-i18n="yt.btn">Visit the YouTube channel</a></div>
+<section id="semana"><div class="wrap">
+  <span class="label">Esta semana en VED</span>
+  <h2>Siempre hay un lugar para ti.</h2>
+  <div class="week" id="week">
+    <div class="day" data-dow="0"><h3>domingo</h3>{% for s in ch.services %}<p><b>{{ s.opens }}</b>{{ s.name_es }}</p>{% endfor %}</div>
+    <div class="day day--empty" data-dow="1"><h3>lunes</h3><p>—</p></div>
+    <div class="day day--empty" data-dow="2"><h3>martes</h3><p>—</p></div>
+    <div class="day day--empty" data-dow="3"><h3>miércoles</h3><p>—</p></div>
+    <div class="day day--empty" data-dow="4"><h3>jueves</h3><p>—</p></div>
+    <div class="day day--empty" data-dow="5"><h3>viernes</h3><p>—</p></div>
+    <div class="day" data-dow="6"><h3>sábado</h3><p>Clases de música para jóvenes: piano, guitarra y violín</p></div>
   </div>
-</section>
+</div></section>
+
+<section id="historia" style="padding-top:0"><div class="wrap split">
+  <img src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-02.s.jpg" alt="La congregación de VED en su local" loading="lazy">
+  <div>
+    <span class="label">Nuestra historia</span>
+    <h2>Dos años de oración, y dos familias dijeron que sí</h2>
+    <p>Hace años, Cristobal plantó su primera congregación, Ven-Id. Hoy esa obra ha crecido hasta ser VED, «Vida en Dios», una joven iglesia bautista registrada que organiza su propio local y sus cultos dominicales en Cusco.</p>
+    <a class="btn btn--dark" href="/church/">Conócenos</a>
+  </div>
+</div></section>
+
+{% if evento %}
+<section style="padding-top:0"><div class="wrap">
+  <div class="event">
+    <div class="event__date"><b>{{ evento.start | date: "%-d" }}</b>{% assign m = evento.start | date: "%-m" | minus: 1 %}{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}{{ meses[m] }}</div>
+    <div>
+      <span class="label" style="color:var(--gold)">Próximo evento</span>
+      <h2>{% if evento.kind == "vbs" %}Escuela Bíblica de Vacaciones{% else %}{{ evento.course_es | default: evento.course }}{% endif %}</h2>
+      <p>Del {{ evento.start | date: "%-d" }} al {{ evento.end | date: "%-d" }} de {% assign m2 = evento.end | date: "%-m" | minus: 1 %}{{ meses[m2] }} de {{ evento.end | date: "%Y" }} · {{ evento.place_es | default: evento.place }}</p>
+    </div>
+    <a class="btn btn--accent" href="mailto:iglesiabautistaved@gmail.com?subject={{ 'Escuela Bíblica de Vacaciones' | url_encode }}">Escríbenos para inscribir</a>
+  </div>
+</div></section>
+{% endif %}
+
+<section id="noticias" style="padding-top:0"><div class="wrap">
+  <span class="label">Noticias de la iglesia</span>
+  <h2>Lo que Dios está haciendo en VED</h2>
+  {%- assign noticias = site.posts | where: "kind", "Church" %}
+  <div class="cards">
+    {%- for p in noticias limit: 3 %}
+    <a class="card" href="{{ p.url }}">{% if p.photos %}<img src="/{{ p.photos[0].src | replace: '.jpg', '.s.jpg' }}" alt="" loading="lazy">{% endif %}<h3>{{ p.title_es | default: p.title }}</h3><p>{{ p.excerpt_es | default: p.excerpt | truncate: 130 }}</p></a>
+    {%- endfor %}
+  </div>
+  <p style="margin-top:26px"><a class="btn btn--dark" href="/updates/">Ver todas las noticias</a></p>
+</div></section>
+
+<section class="pray"><div class="wrap">
+  <h2>¿Cómo podemos orar por ti?</h2>
+  <p>Escríbenos tu petición. La leeremos y oraremos por ti como iglesia.</p>
+  <a class="btn btn--accent" href="mailto:iglesiabautistaved@gmail.com?subject={{ 'Pedido de oración' | url_encode }}">Pide oración</a>
+</div></section>
+
+<section class="close" id="cierre"><div class="wrap">
+  <h2>Ven y <em>ve</em>.<br>Te esperamos.</h2>
+  <div class="grid">
+    <div><div class="label">Cuándo</div>{% for s in ch.services %}{{ s.name_es }}: {{ s.day_es }}, {{ s.opens }} a {{ s.closes }}{% endfor %}</div>
+    <div><div class="label">Dónde</div>{{ ch.locality }}, {{ ch.region }}, cerca de la {{ ch.landmark }}</div>
+    <div><div class="label">Escríbenos</div><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></div>
+  </div>
+  <a class="epyl" href="{{ site.epyl_url }}/"><span>Somos parte de una familia que capacita pastores en los Andes</span><b>EPYL ↗</b></a>
+  <div class="sign">Sirviendo al Maestro en Cusco</div>
+  <p style="margin-top:28px;font-size:13px;opacity:.7"><a href="/privacidad/">Privacidad</a> · <a href="/give/">Ofrendar</a> · <a href="/updates/">Noticias</a></p>
+</div></section>
+
+<nav class="sticky" aria-label="Accesos"><a href="#domingo">Este domingo</a><a href="/church/#visit">Cómo llegar</a><a href="mailto:iglesiabautistaved@gmail.com?subject={{ 'Pedido de oración' | url_encode }}">Oración</a></nav>
+
+<script>
+(function () {
+  var now = new Date(), d = now.getDay();
+  var sun = new Date(now); sun.setDate(now.getDate() + ((7 - d) % 7));
+  var el = document.getElementById("nextSunday");
+  el.innerHTML = (d === 0 ? "Hoy, domingo " : "Domingo ") + "<em>" + sun.toLocaleDateString("es-PE", { day: "numeric", month: "long" }) + "</em>";
+  var t = document.querySelector('.day[data-dow="' + d + '"]'); if (t) t.classList.add("is-today");
+})();
+</script>
+</body>
+</html>

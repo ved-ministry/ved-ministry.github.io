@@ -1,0 +1,21 @@
+---
+layout: null
+permalink: /domingo.ics
+sitemap: false
+---
+{%- assign ch = site.data.church -%}{%- assign sv = ch.services[0] -%}{%- comment -%} Peru is UTC-5 all year (no daylight saving) {%- endcomment -%}{%- assign oh = sv.opens | slice: 0, 2 | plus: 5 | prepend: "0" | slice: -2, 2 -%}{%- assign om = sv.opens | slice: 3, 2 -%}{%- assign chh = sv.closes | slice: 0, 2 | plus: 5 | prepend: "0" | slice: -2, 2 -%}{%- assign cm = sv.closes | slice: 3, 2 -%}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Iglesia Bautista VED//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:culto-domingo@ved-ministry.github.io
+DTSTAMP:20261226T000000Z
+DTSTART:20270103T{{ oh }}{{ om }}00Z
+DTEND:20270103T{{ chh }}{{ cm }}00Z
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:{{ sv.name_es }} · Iglesia Bautista VED
+LOCATION:{{ ch.locality }}\, {{ ch.region }} (cerca de la {{ ch.landmark }})
+DESCRIPTION:{{ site.url }}/
+END:VEVENT
+END:VCALENDAR
