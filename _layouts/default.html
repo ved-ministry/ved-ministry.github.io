@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% assign a_epyl = page.epyl %}{% if page.layout == "post" and page.kind != "Church" and page.kind != "Gospel" %}{% assign a_epyl = true %}{% endif %}{% if a_epyl %}{% assign epyl_dest = site.epyl_url | append: page.url %}
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ epyl_dest }}">
+<script>location.replace({{ epyl_dest | jsonify }} + location.hash)</script>
+{% endif %}
 {% include head-seo.html %}
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,9 +38,9 @@
   </div>
   <div class="nav__links">
     <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %} data-i18n="nav.home">Home</a>
-    <a href="/story/"{% if page.url == "/story/" %} aria-current="page"{% endif %} data-i18n="tab.story">Story</a>
+    <a href="{{ site.epyl_url }}/story/" data-i18n="tab.story">Story</a>
     <a href="/church/"{% if page.url == "/church/" %} aria-current="page"{% endif %} data-i18n="tab.church">Church</a>
-    <a href="/epyl/"{% if page.url == "/epyl/" %} aria-current="page"{% endif %} data-i18n="nav.epyl">EPYL</a>
+    <a href="{{ site.epyl_url }}/" data-i18n="nav.epyl">EPYL</a>
     <a href="/updates/"{% if page.url contains "/updates/" %} aria-current="page"{% endif %} data-i18n="nav.blog">Updates</a>
     <a href="/give/"{% if page.url == "/give/" %} aria-current="page"{% endif %} data-i18n="nav.support">Give</a>
   </div>
@@ -76,9 +81,9 @@
       </div>
       <div class="footer-col">
         <span class="label" data-i18n="footer.explore">Explore</span>
-        <a href="/story/" data-i18n="nav.story">Our Story</a>
+        <a href="{{ site.epyl_url }}/story/" data-i18n="nav.story">Our Story</a>
         <a href="/church/" data-i18n="nav.church">VED Church</a>
-        <a href="/epyl/" data-i18n="nav.epyl">EPYL</a>
+        <a href="{{ site.epyl_url }}/" data-i18n="nav.epyl">EPYL</a>
         <a href="/updates/" data-i18n="nav.blog">Updates</a>
       </div>
       <div class="footer-col">

@@ -22,3 +22,6 @@ exclude: [tools, README.md, go/README.md]
 
 # Instagram account of the church (without @). Leave empty until there is one.
 instagram: "epyl_getsemani"
+
+# Sister site: the EPYL ministry (story, training, agenda, letters and archive live there)
+epyl_url: https://epylministry.github.io
